@@ -27,7 +27,7 @@ function Country() {
         setCountries(Array.isArray(list) ? list : []);
       } catch (err) {
         console.error(err.response?.data || err.message);
-        setError("Countries load nahi ho paayi. Please try again.");
+        setError("Please try again.");
       } finally {
         setIsLoading(false);
       }
