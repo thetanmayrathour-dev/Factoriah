@@ -22,7 +22,6 @@ function Country() {
         setError("");
         const res = await getCountryData("a", 100);
         const list = res?.data?.objects;
-        console.log(res);
 
         setCountries(Array.isArray(list) ? list : []);
       } catch (err) {
