@@ -3,7 +3,7 @@ import axios from "axios";
 const api = axios.create({
   baseURL: "https://api.restcountries.com/countries/v5",
   headers: {
-    Authorization: "Bearer rc_live_22f08ee8e6b0440399112d44433019ff",
+    Authorization: `Bearer ${import.meta.env.VITE_REST_COUNTRIES_TOKEN}`,
   },
 });
 

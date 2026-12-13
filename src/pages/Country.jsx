@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 import { getCountryData } from "../api/CountryDataApi";
 import CountryCard from "../components/layout/CountryCard";
+import CountryDetail from "../components/layout/CountryDetail";
 import Loading from "./Loading";
 
 const regions = ["All", "Asia", "Europe", "Americas", "Africa", "Oceania"];
@@ -10,6 +11,7 @@ function Country() {
   const [countries, setCountries] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("All");
+  const [selectedCountry, setSelectedCountry] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -20,6 +22,7 @@ function Country() {
         setError("");
         const res = await getCountryData("a", 100);
         const list = res?.data?.objects;
+        console.log(res);
 
         setCountries(Array.isArray(list) ? list : []);
       } catch (err) {
@@ -149,10 +152,17 @@ function Country() {
                 key={country.uuid || index}
                 country={country}
                 index={index}
+                onSelect={setSelectedCountry}
               />
             ))}
           </div>
         )}
+
+        {/* Country Detail Modal */}
+        <CountryDetail
+          country={selectedCountry}
+          onClose={() => setSelectedCountry(null)}
+        />
       </div>
     </section>
   );
