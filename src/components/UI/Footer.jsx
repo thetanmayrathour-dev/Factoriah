@@ -37,16 +37,16 @@ function Footer() {
             {/* Social Icons */}
             <div className="flex items-center gap-3 pt-1">
               <a
-                href="https://github.com"
+                href="https://github.com/thetanmayrathour-dev"
                 target="_blank"
-                rel="noreferrer"
+                rel="Github"
                 aria-label="GitHub"
                 className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
               >
                 <FaGithub className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/tanmay-rathour-b2ba67376/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
