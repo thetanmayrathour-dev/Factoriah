@@ -1,12 +1,13 @@
 import axios from "axios";
 
-// Requests go through our own /api/countries endpoint (a Netlify Function),
-// which adds the REST Countries token on the server.
 const api = axios.create({
-  baseURL: "/api/countries",
+  baseURL: "https://api.restcountries.com/countries/v5",
+  headers: {
+    Authorization: `Bearer ${import.meta.env.VITE_REST_COUNTRIES_TOKEN}`,
+  },
 });
 
-export const getCountryData = async (query = "a", limit = 100) => {
+export const getCountryData = async (query = "a", limit = 25) => {
   const response = await api.get("", {
     params: {
       q: query,

@@ -34,6 +34,7 @@ function Country() {
 
     fetchCountries();
   }, []);
+  console.log(countries);
 
   // Filter countries by search text and region
   const filteredCountries = countries.filter((country) => {
